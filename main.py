@@ -11,7 +11,7 @@ importlib.reload(transformations)
 image = cv2.imread("/home/t470/Downloads/cloud.jpg")
 #image = transformations.crop(image, 2500,2800,4000,4200)
 #image = transformations.grayscale(image)
-image = transformations.resize(image, 250, 500)
+image = transformations.resize(image, 5000, 5000)
 if image is None:
     print("Cloud not find that image")
 else:
