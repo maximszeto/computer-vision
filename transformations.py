@@ -1,4 +1,11 @@
+import numpy
+import matplotlib.pyplot as plt
+import cv2
+
 def crop(img, y_start, y_end, x_start, x_end):
     cropped = img[y_start:y_end, x_start:x_end] 
     return cropped
 
+def grayscale(img):
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    return gray 
