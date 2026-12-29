@@ -9,3 +9,7 @@ def crop(img, y_start, y_end, x_start, x_end):
 def grayscale(img):
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     return gray 
+
+def resize(img, width, height):
+    new = cv2.resize(img, (width, height))
+    return new
