@@ -5,15 +5,18 @@ import cv2
 import transformations
 import importlib
 
+importlib.reload(transformations)
+
 
 image = cv2.imread("/home/t470/Downloads/cloud.jpg")
 #image = transformations.crop(image, 2500,2800,4000,4200)
-image = transformations.grayscale(image)
+#image = transformations.grayscale(image)
+image = transformations.resize(image, 250, 500)
 if image is None:
     print("Cloud not find that image")
 else:
-    #image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-    plt.imshow(image, cmap="gray")
+    image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    plt.imshow(image_rgb)
     plt.axis("off")
     plt.show()
 
