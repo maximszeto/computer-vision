@@ -3,14 +3,17 @@ import numpy
 import matplotlib.pyplot as plt
 import cv2
 import transformations
+import importlib
+
 
 image = cv2.imread("/home/t470/Downloads/cloud.jpg")
-image = transformations.crop(image, 2500,2800,4000,4200)
+#image = transformations.crop(image, 2500,2800,4000,4200)
+image = transformations.grayscale(image)
 if image is None:
-    pass
+    print("Cloud not find that image")
 else:
-    image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-    plt.imshow(image_rgb)
+    #image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    plt.imshow(image, cmap="gray")
     plt.axis("off")
     plt.show()
 
