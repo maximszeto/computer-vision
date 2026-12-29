@@ -13,3 +13,7 @@ def grayscale(img):
 def resize(img, width, height):
     new = cv2.resize(img, (width, height))
     return new
+
+def rotate(img, degrees):
+    rotated = cv2.rotate(img, degrees)
+    return rotated
