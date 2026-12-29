@@ -1,9 +1,11 @@
+# %%
 import numpy
 import matplotlib.pyplot as plt
 import cv2
 import transformations
 
 image = cv2.imread("/home/t470/Downloads/cloud.jpg")
+image = transformations.crop(image, 2500,2800,4000,4200)
 if image is None:
     pass
 else:
@@ -15,3 +17,4 @@ else:
 print(type(image))
 print(image.shape)
 print(image.dtype)
+# %%
