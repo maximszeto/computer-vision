@@ -13,7 +13,8 @@ image = cv2.imread("/home/t470/Downloads/cloud.jpg")
 #image = transformations.grayscale(image)
 #image = transformations.resize(image, 5000, 5000)
 #image = transformations.rotate(image, cv2.ROTATE_180)
-image = transformations.brightness(image, 0.75, -25)
+#image = transformations.brightness(image, 0.75, -25)
+image = transformations.blur(image, (150,150))
 if image is None:
     print("Cloud not find that image")
 
