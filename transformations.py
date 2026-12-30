@@ -36,8 +36,8 @@ def sharpen(img):
 
 def edge(img):
     gray = grayscale(img)
-    blurred = blur(gray, (75,75)) 
-    edges = cv2.Canny(blurred, 100, 200)
-
+    blurred = blur(gray, (8,1)) 
+    edges = cv2.Canny(blurred, 8, 15)
+    return edges
 
 
