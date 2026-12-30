@@ -16,11 +16,11 @@ image = cv2.imread("/home/t470/Downloads/cloud.jpg")
 image = transformations.brightness(image, 0.75, -25)
 if image is None:
     print("Cloud not find that image")
-else:
-    image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-    plt.imshow(image_rgb)
-    plt.axis("off")
-    plt.show()
+
+image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+plt.imshow(image_rgb)
+plt.axis("off")
+plt.show()
 
 print(type(image))
 print(image.shape)
