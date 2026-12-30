@@ -9,6 +9,9 @@ importlib.reload(transformations)
 
 
 image = cv2.imread("/home/t470/Downloads/cloud.jpg")
+if image is None:
+    print("Could not find that image")
+    return
 #image = transformations.crop(image, 2500,2800,4000,4200)
 #image = transformations.grayscale(image)
 #image = transformations.resize(image, 5000, 5000)
