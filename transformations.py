@@ -1,4 +1,4 @@
-import numpy
+import numpy as np
 import matplotlib.pyplot as plt
 import cv2
 
@@ -25,3 +25,11 @@ def brightness(img, contrast, brightness):
 def blur(img, kernel_shape):
     blurred = cv2.blur(img, kernel_shape) 
     return blurred
+
+def sharpen(img):
+    kernel = np.array([
+        [0, -1, 0],
+        [-1, 5, -1],
+        [0, -1, 0],], dtype=np.float32)
+    sharpened = cv2.filter2D(img, -1, kernel)
+    return sharpened
