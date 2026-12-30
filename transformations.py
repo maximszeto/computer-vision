@@ -33,3 +33,11 @@ def sharpen(img):
         [0, -1, 0],], dtype=np.float32)
     sharpened = cv2.filter2D(img, -1, kernel)
     return sharpened
+
+def edge(img):
+    gray = grayscale(img)
+    blurred = blur(gray, (75,75)) 
+    edges = cv2.Canny(blurred, 100, 200)
+
+
+
