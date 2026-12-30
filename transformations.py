@@ -21,3 +21,7 @@ def rotate(img, degrees):
 def brightness(img, contrast, brightness):
     adjusted = cv2.convertScaleAbs(img, alpha=contrast, beta=brightness)
     return adjusted
+
+def blur(img, kernel_shape):
+    blurred = cv2.blur(img, kernel_shape) 
+    return blurred
