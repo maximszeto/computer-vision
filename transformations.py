@@ -17,3 +17,7 @@ def resize(img, width, height):
 def rotate(img, degrees):
     rotated = cv2.rotate(img, degrees)
     return rotated
+
+def brightness(img, contrast, brightness):
+    adjusted = cv2.convertScaleAbs(img, alpha=contrast, beta=brightness)
+    return adjusted
