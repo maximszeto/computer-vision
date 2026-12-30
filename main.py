@@ -17,11 +17,9 @@ image = cv2.imread("/home/t470/Downloads/cloud.jpg")
 #image = transformations.blur(image, (150,150))
 #image = transformations.sharpen(image)
 image = transformations.edge(image)
-if image is None:
-    print("Cloud not find that image")
 
 #image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-plt.imshow(image_rgb, cmap="gray")
+plt.imshow(image, cmap="gray")
 plt.axis("off")
 plt.show()
 
