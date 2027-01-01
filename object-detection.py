@@ -9,7 +9,7 @@ from ultralytics import YOLO
 model = YOLO("yolo26n-pose.pt")
 
 results = model.predict("/home/t470/Downloads/people.jpg", save=False, verbose=False)
-
+print(results)
 for result in results:
     result.show()
 
@@ -21,6 +21,7 @@ plt.figure(figsize=(10, 8))
 plt.imshow(annotated[:, :, ::-1])
 plt.axis("off")
 plt.show()
+
 """
 if image is None:
     print("We could not find that image")
