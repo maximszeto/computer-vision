@@ -6,7 +6,7 @@ import transformations
 import importlib
 from ultralytics import YOLO
 
-model = YOLO("yolo26n-pose.pt")
+model = YOLO("yolo26n.pt")
 
 results = model.predict("/home/t470/Downloads/people.jpg", save=False, verbose=False)
 print(results)
@@ -15,12 +15,15 @@ for result in results:
 
 
 result = results[0]
-annotated = result.plot()
 
-plt.figure(figsize=(10, 8))
-plt.imshow(annotated[:, :, ::-1])
-plt.axis("off")
-plt.show()
+for box in result.boxes:
+
+    name = result.names[int(box.cls)]
+    confidence = float(box.conf)
+    x1, y1, x2, y2 = box.xyxy[0].tolist()
+    print(f"{name:>8} {confidence:.2f}: ({x1:.0f}, {y1:.0f}) -> ({x2:.0f}, {y2:.0f})")
+
+
 
 """
 if image is None:
